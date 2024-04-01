@@ -28,7 +28,7 @@ import {
   IconButton,
   useColorModeValue
 } from '@chakra-ui/react';
-import { FaSun, FaMoon, FaGithub } from 'react-icons/fa';
+import { FaSun, FaMoon, FaGithub, FaLinkedin } from 'react-icons/fa';
 import OpenAI from "openai";
 import { useState, useRef, useEffect } from 'react';
 import { saveAs } from 'file-saver'; // npm install file-saver
@@ -134,6 +134,8 @@ export default function Home() {
       <Flex minHeight="10vh" alignItems="center" justifyContent="center" p={4} mt={4}>
         <IconButton aria-label="Toggle dark mode" icon={colorMode === 'light' ? <FaMoon /> : <FaSun />} onClick={toggleColorMode} m={2} />
         <IconButton aria-label="GitHub" icon={<FaGithub />} as="a" href="https://github.com/FardinHash" target="_blank" m={2} />
+        <IconButton aria-label="LinkedIn" icon={<FaLinkedin />} as="a" href="https://www.linkedin.com/in/fardinkai" target="_blank" m={2}
+  />
       </Flex>
       <VStack spacing={8} as="form" onSubmit={handleSubmit}>
         <Heading>TTS Engine</Heading>
