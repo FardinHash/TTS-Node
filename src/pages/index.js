@@ -33,6 +33,8 @@ import OpenAI from "openai";
 import { useState, useRef, useEffect } from 'react';
 import { saveAs } from 'file-saver'; // npm install file-saver
 
+const OPENAI_API_KEY = process.env.NEXT_PUBLIC_OPENAI_API_KEY;
+
 export default function Home() {
   const { colorMode, toggleColorMode } = useColorMode();
   const formBackground = useColorModeValue("white", "gray.700");
@@ -86,19 +88,19 @@ export default function Home() {
     setAudioUrl(null);
     try {
       const headers = new Headers();
-      headers.append("Authorization", `Bearer ${apiKeyInput}`);
+      headers.append("Authorization", `Bearer ${OPENAI_API_KEY}`); 
       headers.append("Content-Type", "application/json");
       const body = JSON.stringify({
         model: model,
         input: inputText,
         voice: voice,
-        speed: speed.toFixed(1)
+        speed: speed.toFixed(1),
       });
       const response = await fetch('https://api.openai.com/v1/audio/speech', {
         method: 'POST',
         headers: headers,
         body: body,
-      }); 
+      });
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const blob = await response.blob();
       const audioUrl = URL.createObjectURL(blob);
@@ -118,7 +120,7 @@ export default function Home() {
   };
 
   const handleInputChange = (e) => {
-    if (e.target.value.length <= 4096) {
+    if (e.target.value.length <= 5000) {
       setInputText(e.target.value);
     }
   };
@@ -126,7 +128,7 @@ export default function Home() {
   return (
     <Container bg={formBackground}
     color={textColor}
-    maxW="container.xl"
+    maxW="100vh"
     borderRadius="lg"
     boxShadow="base"
     p={4}
@@ -141,14 +143,9 @@ export default function Home() {
         <Text fontSize="sm">© Excelengine</Text>
 
         <FormControl isRequired>
-          <FormLabel>API Key</FormLabel>
-          <Input type='password' placeholder='Enter your OpenAI API key' value={apiKeyInput} onChange={(e) => setApiKey(e.target.value)} />
-        </FormControl>
-
-        <FormControl isRequired>
           <FormLabel>Input Text</FormLabel>
-          <Textarea placeholder='Enter text' value={inputText} onChange={handleInputChange} resize="vertical" maxLength={4096} />
-          <Text align="right">{inputText.length} / 4096</Text>
+          <Textarea placeholder='Enter text' value={inputText} onChange={handleInputChange} resize="vertical" maxLength={5000} />
+          <Text align="right">{inputText.length} / 5000</Text>
         </FormControl>
 
         <FormControl>
