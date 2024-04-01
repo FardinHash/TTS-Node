@@ -1,5 +1,3 @@
-![TTS Engine OG Image](public/og-image.png)
-
 Check out the live website: [site](#)
 
 
