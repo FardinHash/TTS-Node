@@ -1,0 +1,12 @@
+cff-version: 1.0.0
+message: "If you use this software, please cite it as below."
+owner:
+- family-names: "Fardin"
+  given-names: "fardinkai"
+powered-by:
+- mother-company: "Prospect Engine LLC"
+  sister-concern: "Excelengine"
+title: "symbiot"
+version: 1.0.0
+date-released: 2024-02-28
+url: "https://ttsengine.excelengine.com"
