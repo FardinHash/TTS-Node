@@ -104,7 +104,14 @@ export default function Home() {
   };
 
   return (
-    <Container bg={formBackground} color={textColor} maxW="container.xl" p={4} borderRadius="lg" boxShadow="base">
+    <Container bg={formBackground}
+  color={textColor}
+  maxW="container.xl"
+  p={4} // maintains padding inside the container
+  m={4} // adds margin outside the container for equal spacing around it
+  borderRadius="lg"
+  boxShadow="base"
+  mt={{ base: 8, md: 12 }}>
       <Flex justify="flex-end">
         <IconButton aria-label="Toggle dark mode" icon={colorMode === 'light' ? <FaMoon /> : <FaSun />} onClick={toggleColorMode} m={2} />
         <IconButton aria-label="GitHub" icon={<FaGithub />} as="a" href="https://github.com/FardinHash" target="_blank" m={2} />
@@ -134,18 +141,6 @@ export default function Home() {
             <option value='nova'>Nova</option>
             <option value='shimmer'>Shimmer</option>
           </Select>
-        </FormControl>
-
-        <FormControl>
-          <FormLabel>Speed</FormLabel>
-          <Slider defaultValue={1} min={0.25} max={4} step={0.25} onChange={(v) => setSpeed(v)} onMouseEnter={() => setShowTooltip(true)} onMouseLeave={() => setShowTooltip(false)}>
-            <SliderTrack>
-              <SliderFilledTrack />
-            </SliderTrack>
-            <SliderThumb boxSize={6}>
-              {showTooltip && <Tooltip label={`${speed.toFixed(2)}x`}>{speed}</Tooltip>}
-            </SliderThumb>
-          </Slider>
         </FormControl>
 
         <Button colorScheme="blue" isLoading={isSubmitting} type='submit'>Create Speech</Button>
