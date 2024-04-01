@@ -134,8 +134,7 @@ export default function Home() {
       <Flex minHeight="10vh" alignItems="center" justifyContent="center" p={4} mt={4}>
         <IconButton aria-label="Toggle dark mode" icon={colorMode === 'light' ? <FaMoon /> : <FaSun />} onClick={toggleColorMode} m={2} />
         <IconButton aria-label="GitHub" icon={<FaGithub />} as="a" href="https://github.com/FardinHash" target="_blank" m={2} />
-        <IconButton aria-label="LinkedIn" icon={<FaLinkedin />} as="a" href="https://www.linkedin.com/in/fardinkai" target="_blank" m={2}
-  />
+        <IconButton aria-label="LinkedIn" icon={<FaLinkedin />} as="a" href="https://www.linkedin.com/in/fardinkai" target="_blank" m={2} />
       </Flex>
       <VStack spacing={8} as="form" onSubmit={handleSubmit}>
         <Heading>TTS Engine</Heading>
