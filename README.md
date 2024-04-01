@@ -33,7 +33,3 @@ To use TTS Engine, simply:
 3. Select the voice and adjust the speed as desired.
 4. Click on 'Create Speech' to generate the audio.
 5. Once the audio is generated, use the controls to play it or click 'Download MP3' to save it.
-
-# Demo
-
-![TTS Engine Demo](public/demo.png)
