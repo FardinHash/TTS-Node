@@ -78,7 +78,7 @@ export default function Home() {
         method: 'POST',
         headers: headers,
         body: body,
-      });
+      }); 
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const blob = await response.blob();
       const audioUrl = URL.createObjectURL(blob);

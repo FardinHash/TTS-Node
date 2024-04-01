@@ -20,7 +20,6 @@ export default function Document() {
         <meta property="og:description" content="TTS Engine - A Text-to-Speech tool." />
 
         {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:title" content="TTS Engine" />
         <meta property="twitter:description" content="TTS Engine - A Text-to-Speech tool." />
 
