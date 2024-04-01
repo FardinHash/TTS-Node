@@ -1,11 +1,11 @@
-![Open-Audio TTS OG Image](public/og-image.png)
+![TTS Engine OG Image](public/og-image.png)
 
-Check out the live website: [OpenAudio.ai](https://openaudio.ai)
+Check out the live website: [site](#)
 
 
-# Open-Audio TTS
+# TTS Engine
 
-Open-Audio TTS is a web application that allows users to convert text into natural-sounding speech. Powered by OpenAI's text-to-speech models, this tool offers an intuitive user interface built with Chakra UI, providing a seamless experience for generating and downloading speech audio files.
+TTS Engine is a web application that allows users to convert text into natural-sounding speech. Using OpenAI's text-to-speech models, this tool offers an intuitive user interface built with Chakra UI, Processing with Python, providing a seamless experience for generating and downloading speech audio files.
 
 ## Features
 
@@ -28,7 +28,7 @@ To set up the project locally, follow these steps:
 
 ## Usage
 
-To use Open-Audio TTS, simply:
+To use TTS Engine, simply:
 
 1. Enter your OpenAI API key in the provided field.
 2. Type or paste the text you wish to convert into the 'Input Text' field.
@@ -38,24 +38,4 @@ To use Open-Audio TTS, simply:
 
 # Demo
 
-![Open-Audio TTS Demo](public/demo.png)
-
-## Contributing
-
-Contributions are welcome! If you have a suggestion or an issue, please use the [issues](#) page to let me know.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details.
-
-## Acknowledgments
-
-- Thanks to OpenAI for providing the text-to-speech API.
-- Chakra UI for the beautiful component library.
-- <a target="_blank" href="https://icons8.com/icon/PgPOu9C2G4Dq/speech-to-text">Speech To Text</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+![TTS Engine Demo](public/demo.png)
