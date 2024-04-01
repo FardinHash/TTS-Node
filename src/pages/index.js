@@ -57,6 +57,26 @@ export default function Home() {
     };
   }, [audioUrl]);
 
+  useEffect(() => {
+    const disableRightClick = (event) => {
+      event.preventDefault();
+    };
+    document.addEventListener('contextmenu', disableRightClick);
+
+    const disableDevToolsShortcut = (event) => {
+      if (event.key === 'F12' || (event.ctrlKey && event.shiftKey && (event.key === 'I' || event.key === 'C' || event.key === 'J'))) {
+        event.preventDefault();
+        alert('Developer tools are disabled.');
+      }
+    };
+    document.addEventListener('keydown', disableDevToolsShortcut);
+
+    return () => {
+      document.removeEventListener('contextmenu', disableRightClick);
+      document.removeEventListener('keydown', disableDevToolsShortcut);
+    };
+  }, []);
+
   const handleModelToggle = () => setModel(model === 'tts-1' ? 'tts-1-hd' : 'tts-1');
   const handleDownload = () => saveAs(audioUrl, 'speech.mp3');
 
@@ -105,20 +125,19 @@ export default function Home() {
 
   return (
     <Container bg={formBackground}
-  color={textColor}
-  maxW="container.xl"
-  p={4} // maintains padding inside the container
-  m={4} // adds margin outside the container for equal spacing around it
-  borderRadius="lg"
-  boxShadow="base"
-  mt={{ base: 8, md: 12 }}>
-      <Flex justify="flex-end">
+    color={textColor}
+    maxW="container.xl"
+    borderRadius="lg"
+    boxShadow="base"
+    p={4}
+    mt={4}>
+      <Flex minHeight="10vh" alignItems="center" justifyContent="center" p={4} mt={4}>
         <IconButton aria-label="Toggle dark mode" icon={colorMode === 'light' ? <FaMoon /> : <FaSun />} onClick={toggleColorMode} m={2} />
         <IconButton aria-label="GitHub" icon={<FaGithub />} as="a" href="https://github.com/FardinHash" target="_blank" m={2} />
       </Flex>
       <VStack spacing={8} as="form" onSubmit={handleSubmit}>
         <Heading>TTS Engine</Heading>
-        <Text fontSize="sm">Powered by OpenAI</Text>
+        <Text fontSize="sm">© Excelengine</Text>
 
         <FormControl isRequired>
           <FormLabel>API Key</FormLabel>
@@ -142,6 +161,7 @@ export default function Home() {
             <option value='shimmer'>Shimmer</option>
           </Select>
         </FormControl>
+
 
         <Button colorScheme="blue" isLoading={isSubmitting} type='submit'>Create Speech</Button>
         {audioUrl && (
