@@ -1,4 +1,4 @@
-Check out the live website: [site](#)
+Check out the live website: [site](ttsengine.excelengine.com)
 
 
 # TTS Engine Overview
@@ -10,7 +10,6 @@ The TTS Engine is a sophisticated web-based platform designed to transform writt
 - **Text-to-Speech Conversion**: Transforms any text into high-fidelity spoken audio utilizing OpenAI's advanced TTS technology.
 - **Voice Customization**: Offers a selection of diverse voices, enabling users to pick the perfect match for their requirements.
 - **Speed Adjustment**: Allows the modulation of speech tempo to suit user preferences.
-- **BYO API Keys**: Users can supply their own API keys, ensuring that no data is retained on the server.
 - **Audio Downloads**: Facilitates the direct download of speech audio in MP3 format, straight from the user's web browser.
 - **Responsive Design**: Crafted for optimal user interaction across various devices, ensuring a smooth and accessible interface.
 
@@ -28,8 +27,7 @@ To install and run the project on your local environment, execute the following 
 
 Engaging with the TTS Engine is straightforward:
 
-1. Input your OpenAI API key into the designated area.
-2. Type or paste the text you wish to vocalize into the 'Input Text' box.
-3. Choose your preferred voice and set the speech speed to your liking.
-4. Click 'Create Speech' to produce the audio.
-5. Play the generated speech through the interface or hit 'Download MP3' to save the audio file.
+1. Type or paste the text you wish to vocalize into the 'Input Text' box.
+2. Choose your preferred voice and set the speech speed to your liking.
+3. Click 'Create Speech' to produce the audio.
+4. Play the generated speech through the interface or hit 'Download MP3' to save the audio file.
