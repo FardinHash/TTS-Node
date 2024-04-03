@@ -1,4 +1,3 @@
-// pages/index.js
 import {
   Container,
   Flex,
@@ -31,7 +30,7 @@ import {
 import { FaSun, FaMoon, FaGithub, FaLinkedin } from 'react-icons/fa';
 import OpenAI from "openai";
 import { useState, useRef, useEffect } from 'react';
-import { saveAs } from 'file-saver'; // npm install file-saver
+import { saveAs } from 'file-saver'; 
 
 const OPENAI_API_KEY = process.env.NEXT_PUBLIC_OPENAI_API_KEY;
 
