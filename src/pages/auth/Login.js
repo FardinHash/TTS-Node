@@ -1,4 +1,6 @@
 import { useRef, useState, useEffect, useContext } from 'react';
+import { IconButton } from '@chakra-ui/react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 
 const Login = () => {
@@ -33,38 +35,36 @@ const Login = () => {
                     </p>
                 </section>
             ) : (
-                <section>
-                    <p ref={errRef} className={errMsg ? "errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
-                    <h1>Sign In</h1>
-                    <form onSubmit={handleSubmit}>
-                        <label htmlFor="username">Username:</label>
-                        <input
-                            type="text"
-                            id="username"
-                            ref={userRef}
-                            autoComplete="off"
-                            onChange={(e) => setUser(e.target.value)}
-                            value={user}
-                            required
-                        />
+                <><section>
+                        <p ref={errRef} className={errMsg ? "errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
+                        <h1>Sign In</h1>
+                        <form onSubmit={handleSubmit}>
+                            <label htmlFor="username">Username:</label>
+                            <input
+                                type="text"
+                                id="username"
+                                ref={userRef}
+                                autoComplete="off"
+                                onChange={(e) => setUser(e.target.value)}
+                                value={user}
+                                required />
 
-                        <label htmlFor="password">Password:</label>
-                        <input
-                            type="password"
-                            id="password"
-                            onChange={(e) => setPwd(e.target.value)}
-                            value={pwd}
-                            required
-                        />
-                        <button>Sign In</button>
-                    </form>
-                    <p className="AlReRe">
-                        Need an Account?<br />
-                        <span className="line">
-                            <a className="AlReReSign" href="#">Sign Up</a>
-                        </span>
-                    </p>
-                </section>
+                            <label htmlFor="password">Password:</label>
+                            <input
+                                type="password"
+                                id="password"
+                                onChange={(e) => setPwd(e.target.value)}
+                                value={pwd}
+                                required />
+                            <button>Sign In</button>
+                        </form>
+                        <p className="AlReRe">
+                            Need an Account?<br />
+                            <span className="line">
+                                <a className="AlReReSign" href="#">Sign Up</a>
+                            </span>
+                        </p>
+                    </section><IconButton aria-label="GitHub" icon={<FaGithub />} as="a" href="https://github.com/FardinHash" target="_blank" m={2} /><IconButton aria-label="LinkedIn" icon={<FaLinkedin />} as="a" href="https://www.linkedin.com/in/fardinkai" target="_blank" m={2} /></>
             )}
         </>
     )
